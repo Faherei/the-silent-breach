@@ -53,3 +53,7 @@ desktop.ini
 .opencode.json
 .mcp.json
 mcp.json
+
+# Vibecoding generated files
+/assets/
+/docs/
