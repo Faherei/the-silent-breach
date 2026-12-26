@@ -2,169 +2,153 @@
 
 **Your Ethics. Their Privacy. One Critical Decision.**
 
-An interactive cybersecurity ethics simulation developed for the **ISM Gamification Project — Group 7**.
+The Silent Breach is a browser-based cybersecurity ethics simulation developed for the **ISM Gamification Project — Group 7**. Players take the role of a university IT staff member who discovers a possible exposure of student information and faces pressure to keep the finding quiet.
 
-The Silent Breach places players in the role of an IT staff member who discovers a security vulnerability exposing student information. When a supervisor pressures them to remain silent to protect the institution's reputation, players must navigate a series of difficult decisions involving professional ethics, information security, and personal responsibility.
+The game explores responsible vulnerability reporting, authorization boundaries, evidence handling, data minimization, and coordinated incident response through four decision chapters.
 
-## Overview
-
-The Silent Breach is a browser-based educational game designed to help players understand the ethical responsibilities of IT professionals when handling security incidents.
-
-Through an interactive narrative, players explore the consequences of their decisions and learn why responsible vulnerability reporting, authorized security testing, and personal data protection matter.
-
-**Project Details**
+## Project Information
 
 | Item | Description |
 |---|---|
 | Project | The Silent Breach |
-| Type | Cybersecurity Ethics Simulation |
-| Format | Interactive Narrative Game |
-| Platform | Web Browser |
-| Target Audience | University IT Staff and Employees |
-| Estimated Playtime | 5–7 minutes |
-| Development | HTML, CSS, and JavaScript |
+| Course | Keamanan Sistem Informasi |
+| Course collaboration | UPNVJ × UniSZA |
+| Project team | ISM Gamification Project — Group 7 |
+| Format | Interactive narrative / educational game |
+| Platform | Modern web browser |
+| Estimated playtime | 5–7 minutes |
+| Technology | HTML, CSS, and JavaScript ES modules |
 
 ## Learning Objectives
 
-By completing the simulation, players should be able to:
+After completing the simulation, players should be able to:
 
-- Understand the importance of responsible vulnerability reporting.
-- Distinguish authorized security testing from unauthorized access.
-- Recognize their responsibility to protect affected individuals and sensitive information.
-- Apply professional ethics when facing organizational pressure.
-- Understand the importance of following appropriate incident response procedures.
+- Report security findings through appropriate official channels.
+- Respect written authorization and the agreed testing scope.
+- Minimize access to sensitive information and protect evidence.
+- Respond to organizational pressure with professional accountability.
+- Coordinate incident response to protect affected individuals.
 
-## Game Chapters
+## Game Flow
 
-The experience consists of four interconnected chapters:
+The game includes a full-scene main menu and story briefing, four decision chapters, feedback after every decision, an ending evaluation, and a visual learning summary. Separate screens explain the controls, learning objectives, and project credits.
 
-1. **The Discovery** — Identify a potential security exposure, preserve minimal evidence, and determine the appropriate reporting channel.
-2. **The Pressure** — Face organizational pressure to conceal the incident and decide whether to uphold professional responsibilities.
-3. **The Investigation** — Evaluate the boundaries of authorized security testing and avoid unauthorized access.
-4. **The Final Decision** — Make decisions that prioritize affected individuals and responsible incident response.
+1. **The Discovery** — Identify a possible exposure and choose how to report it while limiting access to data.
+2. **The Pressure** — Respond to a supervisor who asks that the finding be concealed.
+3. **The Investigation** — Decide whether and how to validate the finding within an authorized scope.
+4. **The Final Decision** — Coordinate evidence handling and protection for potentially affected students.
 
-## Key Features
+## Features
 
-- **Interactive Storytelling** — Explore a cybersecurity ethics scenario through narrative choices.
-- **Decision-Based Gameplay** — Make decisions that influence the game's score, flags, and ending.
-- **Multiple Endings** — Experience Good, Mixed, or Poor outcomes based on critical decisions.
-- **Progress Tracking** — Follow chapter progression and review decision history.
-- **Learning Feedback** — Receive explanations and ethical principles throughout the experience.
-- **Audio Controls** — Optional sound effects with mute and volume controls.
-- **Responsive Interface** — Designed for desktop, tablet, and mobile screen sizes.
-- **Local Session Persistence** — Save game progress locally using browser storage.
+- **Cinematic scene layout** — Full-screen illustrated environments, character art, and floating story panels.
+- **Interactive decisions** — Three choices per chapter affect the score and critical decision flags.
+- **Decision feedback** — Each choice receives a consequence and a related learning principle.
+- **Three ending outcomes** — Good, Mixed, or Poor, determined by score and critical actions.
+- **Four ending art treatments** — Distinct visual treatments represent coordinated response, remediation, concealment, and exposure outcomes.
+- **Visual learning summary** — Review the final score, badge, four decisions, and key principles.
+- **Game HUD** — Chapter progress, score, session restart, mute, and volume controls.
+- **Responsive interface** — Layouts for desktop and smaller screens.
+- **Local session persistence** — Progress is stored in browser `localStorage`.
+- **Fictional scenario** — No real university systems, student records, or security tests are used.
 
-## Technology Stack
+## Project Credits
 
-The project uses standard web technologies without requiring a backend or third-party runtime dependencies.
+### Team members
 
-- **HTML5** — Game structure and interface.
-- **CSS3** — Visual design, responsive layout, and interaction states.
-- **JavaScript (ES Modules)** — Gameplay logic, screen navigation, and state management.
-- **Web Audio API** — Sound effect generation.
-- **LocalStorage API** — Local game session persistence.
+| Name | Student ID |
+|---|---|
+| Dzaki Azharraya | 2310512139 |
+| Fahri Muhaimin | 2310512143 |
+| Juan Ersa Mujiono | 2310512149 |
+| M Sereno Khalfan B | 2310512169 |
 
-## Getting Started
+### Course instructors
 
-### Prerequisites
+- Dr. Widya Cholil, M.I.T
+- Dr. Norhidayah binti Muhammad
+
+## Technology
+
+The project uses standard browser technologies and does not require a backend or third-party runtime dependencies.
+
+- **HTML5** — Screens and interface structure.
+- **CSS3** — Theme, full-scene layouts, responsive styling, and interaction states.
+- **JavaScript ES modules** — Game flow, scoring, state, and screen navigation.
+- **Web Audio API** — Sound effects and audio controls.
+- **LocalStorage API** — Optional local progress persistence.
+
+## Run Locally
+
+### Requirements
 
 - A modern web browser.
-- Python 3 installed on your computer (for the local development server).
+- Python 3 for the local HTTP server.
 
-### Run Locally
+From the repository root, run:
 
-1. Clone the repository:
+```bash
+python -m http.server 8080 --directory src
+```
 
-   ```bash
-   git clone https://github.com/Faherei/the-silent-breach.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd the-silent-breach
-   ```
-
-3. Start a local HTTP server from the `src` directory:
-
-   ```bash
-   python -m http.server 8080 --directory src
-   ```
-
-4. Open the following address in your browser:
-
-   ```text
-   http://localhost:8080/
-   ```
-
-5. To stop the server, press `Ctrl + C` in the terminal.
+Then open [http://localhost:8080/](http://localhost:8080/) in a browser. Stop the server with `Ctrl+C` in the terminal.
 
 ## Project Structure
 
 ```text
 the-silent-breach/
-├── .gitignore
 ├── README.md
-├── src/
-│   ├── css/
-│   │   └── style.css
-│   ├── favicon.svg
-│   ├── index.html
-│   └── js/
-│       ├── data/
-│       │   └── storyData.js
-│       ├── engine/
-│       │   ├── audioEngine.js
-│       │   └── gameState.js
-│       ├── ui/
-│       │   └── screenRouter.js
-│       └── main.js
+└── src/
+    ├── assets/
+    │   ├── characters/
+    │   └── scenes/
+    ├── css/
+    │   └── style.css
+    ├── favicon.svg
+    ├── index.html
+    └── js/
+        ├── data/
+        │   └── storyData.js
+        ├── engine/
+        │   ├── audioEngine.js
+        │   └── gameState.js
+        ├── ui/
+        │   └── screenRouter.js
+        └── main.js
 ```
 
-### Source Code Responsibilities
+## Source Code Responsibilities
 
 | File | Responsibility |
 |---|---|
 | `src/index.html` | Game screens and interface elements |
-| `src/css/style.css` | Theme, layout, responsive styling, and interaction states |
-| `src/js/main.js` | Main application logic and gameplay UI integration |
-| `src/js/ui/screenRouter.js` | Screen navigation |
-| `src/js/data/storyData.js` | Chapter content, decision options, feedback, and ending data |
-| `src/js/engine/gameState.js` | Score calculation, decision flags, ending evaluation, and local persistence |
-| `src/js/engine/audioEngine.js` | Sound effect generation and audio controls |
-| `src/favicon.svg` | Local application favicon |
+| `src/css/style.css` | Theme, HUD, scene layouts, and responsive styles |
+| `src/js/main.js` | Gameplay flow and screen content rendering |
+| `src/js/ui/screenRouter.js` | Screen navigation and HUD mode labels |
+| `src/js/data/storyData.js` | Chapters, decisions, feedback, and ending descriptions |
+| `src/js/engine/gameState.js` | Scoring, decision flags, ending evaluation, and persistence |
+| `src/js/engine/audioEngine.js` | Sound effects and audio controls |
+| `src/assets/characters/` | Character illustrations and expressions |
+| `src/assets/scenes/` | Full-scene environment illustrations |
+| `src/favicon.svg` | Game emblem used by the browser and navbar |
 
-## Gameplay and Scoring
+## Scoring and Endings
 
-Player decisions affect the simulation through a scoring and flag-based evaluation system.
+Each chapter contributes points to a maximum score of 400. The ending uses both the accumulated score and critical decision flags, so a high score alone does not guarantee a Good outcome. The three outcomes are:
 
-The game evaluates decisions using two main factors:
+- **Good** — Responsible disclosure and coordinated handling.
+- **Mixed** — The incident is handled, but some choices increase risk or delay response.
+- **Poor** — Concealment, unauthorized actions, or other critical decisions leave serious risks.
 
-- **Decision Score** — Represents the accumulated points from player choices.
-- **Critical Decision Flags** — Track important ethical actions, including official reporting, authorization boundaries, evidence protection, and incident concealment.
+The four ending visuals are presentation variants within these three outcome types; they do not add a fourth scoring outcome.
 
-The final outcome is determined by the game's evaluation rules rather than score alone.
+## Privacy and Limitations
 
-Players can review their final score, achievement badge, decision history, and learning principles in the summary screen.
-
-## Privacy and Security
-
-The Silent Breach is a client-side educational simulation.
-
-- No user account or authentication is required.
-- No backend or external database is used.
-- Game progress is stored locally in the browser through `localStorage`.
-- No player data is intentionally transmitted to an external server.
-- All institutions, individuals, and records represented in the scenario are fictional.
-
-**Important:** This game is an educational simulation. It is not a security scanning tool, a penetration testing utility, or legal advice.
-
-## Project Limitations
-
-- The game operates entirely in the browser.
+- The game runs in the browser and does not require an account.
 - Progress is stored locally and is not synchronized across devices.
-- The simulation does not connect to real institutional systems.
-- Scenario outcomes represent educational decision-making rather than actual legal determinations.
+- No player data is intentionally sent to an external server.
+- The simulation does not connect to university systems or perform security testing.
+- Characters, institutions, and records shown in the scenario are fictional.
+- This educational simulation is not a security tool or legal advice. Follow organizational policy and authorized guidance in real incidents.
 
 ## License
 
