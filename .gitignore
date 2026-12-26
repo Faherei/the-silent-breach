@@ -42,3 +42,14 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Additional AI agent files
+.github/copilot-instructions.md
+.copilot/
+.augment/
+.qodo/
+.roo/
+.opencode/
+.opencode.json
+.mcp.json
+mcp.json
