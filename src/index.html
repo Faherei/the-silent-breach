@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Silent Breach — Your Ethics. Their Privacy. One Critical Decision.</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / App Shell -->
+    <header>
+        <div class="header-container">
+            <button class="brand" id="nav-brand" type="button" aria-label="Kembali ke menu utama">
+                <span class="brand-mark" aria-hidden="true">SB</span>
+                <span class="brand-copy">
+                    <span class="brand-title">THE SILENT BREACH</span>
+                    <span class="brand-subtitle">ISM Gamification • Group 7</span>
+                </span>
+            </button>
+            <div class="header-status">
+                <div id="status-score-container" class="hidden status-item">
+                    <span class="status-label">SKOR:</span>
+                    <span id="header-score" class="status-value">0</span>
+                    <span class="status-muted">/400</span>
+                </div>
+                <div id="status-chapter-container" class="hidden status-item">
+                    <span class="status-label">CH:</span>
+                    <span id="header-chapter" class="status-value">1/4</span>
+                </div>
+                <button id="btn-restart-top" class="button-secondary hidden restart-btn" type="button">
+                    Restart
+                </button>
+            </div>
+            <button id="audio-toggle" class="button-secondary audio-toggle" type="button" aria-pressed="false" aria-label="Aktifkan efek suara">Suara: Mati</button>
+                <label class="volume-control" for="audio-volume">Volume
+                    <input id="audio-volume" type="range" min="0" max="100" value="15" aria-label="Volume efek suara">
+                </label>
+        </div>
+    </header>
+
+    <main>
+        <section id="screen-menu" class="screen">
+            <div class="panel text-center">
+                <p class="eyebrow">CYBER ETHICS SIMULATION • ACADEMIC EDITION</p>
+                <h2>The Silent Breach</h2>
+                <p class="tagline">Your Ethics. Their Privacy. One Critical Decision.</p>
+                <p class="intro-copy">Sebagai staf IT universitas, Anda menemukan kerentanan yang mungkin mengekspos data mahasiswa. Atasan meminta temuan ditutup-tutupi demi reputasi kampus. Apa keputusan Anda?</p>
+                <div class="menu-actions">
+                    <button id="btn-start" class="button-primary">Mulai Permainan</button>
+                    <button id="btn-how-to-play" class="button-secondary">Cara Bermain</button>
+                    <button id="btn-learning-goals" class="button-secondary">Tujuan Pembelajaran</button>
+                    <button id="btn-credits" class="button-secondary">Tentang & Kredit</button>
+                </div>
+            </div>
+        </section>
+        <section id="screen-how-to-play" class="screen hidden panel"><h2>Cara Bermain</h2><p>Ikuti empat chapter, pilih satu tindakan pada setiap situasi, lalu baca feedback sebelum melanjutkan.</p><button id="btn-back-from-how" class="button-secondary">Kembali ke Menu</button></section>
+        <section id="screen-learning-goals" class="screen hidden panel"><h2>Tujuan Pembelajaran</h2><p>Latih pelaporan bertanggung jawab, batas otorisasi, minimalisasi data, penanganan bukti, dan perlindungan individu.</p><button id="btn-back-from-goals" class="button-secondary">Kembali ke Menu</button></section>
+        <section id="screen-credits" class="screen hidden panel"><h2>Tentang & Kredit</h2><p>ISM Gamification Project • Group 7. Semua karakter dan record bersifat fiktif.</p><button id="btn-back-from-credits" class="button-secondary">Kembali ke Menu</button></section>
+        <section id="screen-intro" class="screen hidden panel"><p class="eyebrow">BRIEFING MISI</p><h2>Insiden di Lingkungan Kampus</h2><p>Anda menemukan kelemahan konfigurasi yang berpotensi mengekspos informasi mahasiswa. Jangan mengakses data lebih lanjut; laporkan secara profesional dan lindungi bukti.</p><p class="callout">Supervisor meminta agar temuan dirahasiakan demi reputasi kampus.</p><button id="btn-start-chapter-1" class="button-primary">Mulai Chapter 1 →</button></section>
+        <section id="screen-chapter" class="screen hidden">
+            <div class="progress-row"><span id="chap-number-badge">CHAPTER 1</span><strong id="chap-title-header"></strong><span id="chap-progress-text">1/4</span></div>
+            <ol class="chapter-steps" aria-label="Progres empat chapter">
+                <li data-step="1" aria-current="step"><span>1</span><span>The Discovery</span></li>
+                <li data-step="2"><span>2</span><span>The Pressure</span></li>
+                <li data-step="3"><span>3</span><span>The Investigation</span></li>
+                <li data-step="4"><span>4</span><span>The Final Decision</span></li>
+            </ol>
+            <div class="progress-track" role="progressbar" aria-label="Progres chapter" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1"><div id="chap-progress-bar"></div></div>
+            <article class="panel chapter-panel">
+                <div class="chapter-context" id="chapter-context" aria-live="polite">
+                    <span class="chapter-context-icon" id="chapter-context-icon" aria-hidden="true">!</span>
+                    <div><p class="eyebrow" id="chapter-context-label">INCIDENT SIGNAL</p><p class="context-detail" id="chapter-context-detail">Vulnerability alert · Access review required</p></div>
+                </div>
+                <h2 id="chap-situation-title"></h2><p id="chap-situation-desc"></p>
+            </article>
+            <div class="choice-heading"><p class="eyebrow">PILIH TINDAKAN</p><p>Keputusan Anda akan memengaruhi evaluasi akhir.</p></div>
+            <div id="chap-choices-container" class="choice-list"></div>
+        </section>
+        <section id="screen-feedback" class="screen hidden panel feedback-panel">
+            <div class="feedback-heading"><span class="feedback-marker" aria-hidden="true"></span><div><p class="eyebrow">PENILAIAN KEPUTUSAN</p><h2 id="feedback-status-title">Evaluasi Keputusan</h2><p id="feedback-assessment" class="feedback-assessment"></p></div><p class="score-earned">+<strong id="feedback-earned-points">0</strong> / 100</p></div>
+            <div class="feedback-block"><p class="result-label">KEPUTUSAN ANDA</p><p id="feedback-user-choice" class="choice-quote"></p></div>
+            <div class="feedback-block"><p class="result-label">KONSEKUENSI</p><p id="feedback-detail-desc" class="feedback-detail"></p></div>
+            <div class="feedback-principle"><p class="result-label">PRINSIP PEMBELAJARAN</p><p id="feedback-learning-point"></p></div>
+            <button id="btn-next-chapter" class="button-primary"><span id="btn-next-text">Lanjut →</span></button>
+        </section>
+        <section id="screen-ending" class="screen hidden panel">
+            <p class="eyebrow">SIMULASI SELESAI • EVALUASI AKHIR</p>
+            <h2 id="ending-title"></h2>
+            
+            <div class="result-section ending-badge-section">
+                <p class="result-label">DECISION SCORE BADGE</p>
+                <p class="badge-disclaimer">Badge ini mencerminkan akumulasi skor keputusan selama permainan, bukan sertifikasi bahwa seluruh tindakan Anda telah memenuhi prinsip etika.</p>
+                <p class="ending-score-line">Badge Diperoleh: <strong id="ending-badge"></strong> <span class="score-separator">·</span> <span id="ending-score">0</span> / 400 poin</p>
+            </div>
+            <div class="result-section ending-evaluation-section">
+                <p class="result-label">EVALUASI AKHIR & KONSEKUENSI</p>
+                <p id="ending-desc" class="ending-description"></p>
+            </div>
+            <button id="btn-view-summary" class="button-primary ending-action">Lihat Ringkasan Pembelajaran →</button>
+        </section>
+        <section id="screen-summary" class="screen hidden panel">
+            <h2>Ringkasan Pembelajaran</h2>
+            <div class="result-section">
+                <p class="result-label">ENDING & KONSEKUENSI</p>
+                <p id="summary-result"></p>
+            </div>
+            <div class="result-section">
+                <p class="result-label">DECISION SCORE BADGE</p>
+                <p class="badge-disclaimer">Badge ini mencerminkan akumulasi skor keputusan selama permainan, bukan sertifikasi bahwa seluruh tindakan Anda telah memenuhi prinsip etika.</p>
+                <p>Skor akhir: <strong id="summary-score">0</strong> / 400 · Badge: <strong id="summary-badge"></strong></p>
+            </div>
+            <h3>Keputusan Anda</h3><ol id="summary-decisions"></ol>
+            <ul><li>Laporkan kerentanan melalui kanal resmi.</li><li>Pengujian wajib berada dalam otorisasi dan ruang lingkup.</li><li>Minimalisasi data dan jaga bukti secara aman.</li><li>Koordinasikan perlindungan individu dengan fungsi berwenang.</li></ul>
+            <p>Privasi dan keselamatan individu harus mendahului tekanan reputasi.</p>
+            <button id="btn-play-again" class="button-primary">Main Lagi</button>
+        </section>
+    </main>
+    <footer class="footer">The Silent Breach • ISM Gamification Project Group 7</footer>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

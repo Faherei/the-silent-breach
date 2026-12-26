@@ -1,0 +1,44 @@
+
+# AI Coding Agent / Vibecoding
+README_AGENT.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.clinerules/
+.cline/
+.roo/
+.roorules/
+.cursor/
+.cursorrules
+.windsurf/
+.ai-temp/
+.agent-temp/
+.agent-logs/
+.ai-logs/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Dependencies / Build
+node_modules/
+dist/
+build/
+coverage/
+.next/
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
